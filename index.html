@@ -207,7 +207,8 @@
       font-size: 15px;
     }
     @media (max-width: 600px) {
-      .home-links-text { display: none; }
+      .home-links-text,
+      header nav a.nav-cv { display: none; }
       .home-links {
         display: flex;
         justify-content: center;
@@ -238,7 +239,7 @@
      <a onclick="showPage('teaching', this)">
       Teaching
      </a>
-     <a onclick="showPage('cv', this)">
+     <a class="nav-cv" onclick="showPage('cv', this)">
       CV
      </a>
      <button aria-label="Toggle dark mode" class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">
@@ -274,9 +275,9 @@
       <img alt="Victor A. Ferguson" src="photo.jpg"/>
      </div>
      <div class="home-links">
+      <a href="cv.pdf">CV</a>
       <a href="https://scholar.google.com/citations?user=9XCtNeoAAAAJ&amp;hl=en" target="_blank">Google Scholar</a>
       <a href="https://bsky.app/profile/victoraferguson.bsky.social" target="_blank">Bluesky</a>
-      <a href="cv.pdf">CV</a>
      </div>
     </div>
    </div>
