@@ -231,6 +231,34 @@
       .home-icon svg { display: none; }
       .nav-label { display: inline; }
     }
+
+    /* Mobile home page: bio text, then the photo and links centred together below it */
+    @media (max-width: 600px) {
+      .page { padding-top: 1.5rem; }
+      .home-bio {
+        display: grid;
+        grid-template-columns: 1fr auto auto 1fr;
+        column-gap: 0;
+        row-gap: 1.25rem;
+        align-items: center;
+      }
+      .home-bio-text { grid-column: 1 / -1; }
+      .home-bio-text p:first-child { margin-bottom: 0; }
+      .home-photo {
+        grid-column: 2;
+        display: block;
+        width: auto;
+        margin-right: 2.75rem;
+      }
+      .home-photo img { width: 90px; }
+      .home-links {
+        grid-column: 3;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.55rem;
+      }
+      .home-links a { white-space: nowrap; }
+    }
   </style>
  </head>
  <body>
@@ -277,7 +305,7 @@
      <div class="home-bio-text">
       <p>
        I am an Assistant Professor of International Relations at <a href="https://hri.ad.hit-u.ac.jp/html/100002372_profile_ja.html" target="_blank">
-        Hitotsubashi University</a> and a Visiting Researcher at the <a href="https://esil.rcast.u-tokyo.ac.jp/experts/victor-ferguson/?" target="_blank">University of Tokyo</a>. My main research interest is the relationship between economic interdependence and power in world politics.
+        Hitotsubashi University</a> and a Visiting Researcher at the <a href="https://esil.rcast.u-tokyo.ac.jp/experts/victor-ferguson/?" target="_blank">University of Tokyo</a>. My primary research interest is the relationship between economic interdependence and power in world politics.
         </p>
       <p class="home-links-text">
        I have <a href="https://scholar.google.com/citations?user=9XCtNeoAAAAJ&amp;hl=en" target="_blank">Google Scholar</a> and <a href="https://bsky.app/profile/victoraferguson.bsky.social" target="_blank">Bluesky</a>
@@ -285,12 +313,15 @@
       </p>
      </div>
      <div class="home-photo">
-      <img alt="Victor A. Ferguson" src="photo.jpg"/>
+      <picture>
+       <source media="(max-width: 600px)" srcset="photo_mobile.jpg"/>
+       <img alt="Victor A. Ferguson" src="photo.jpg"/>
+      </picture>
      </div>
      <div class="home-links">
       <a href="cv.pdf">CV</a>
-      <a href="https://scholar.google.com/citations?user=9XCtNeoAAAAJ&amp;hl=en" target="_blank">Google Scholar</a>
       <a href="https://bsky.app/profile/victoraferguson.bsky.social" target="_blank">Bluesky</a>
+      <a href="https://scholar.google.com/citations?user=9XCtNeoAAAAJ&amp;hl=en" target="_blank">Google Scholar</a>
      </div>
     </div>
    </div>
