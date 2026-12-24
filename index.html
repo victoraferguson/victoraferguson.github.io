@@ -31,11 +31,11 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--text-secondary);
-      margin-bottom: 1.25rem;
+      margin-bottom: 0.8rem;
     }
 
     .section-heading:not(:first-child) {
-      margin-top: 2.75rem;
+      margin-top: 1.75rem;
     }
 
     .side-layout {
@@ -126,7 +126,8 @@
     @font-face { font-family: 'M PLUS 1 Code'; src: url('fonts/mplus1code-iide.woff2') format('woff2'); font-weight: 100 700; font-style: normal; font-display: swap; unicode-range: U+5CF0, U+8C4A, U+9023, U+98EF; }
 
     body { font-family: 'Computer Modern Serif', 'Latin Modern Roman', Georgia, serif; font-size: 15px; }
-    header h1 { font-size: 21px; font-weight: bold; }
+    header h1 { font-size: 19px; font-weight: bold; }
+    .page { padding-top: 1.6rem; } /* same visible gap below the header line as above it */
     /* Text sizes for the whole site: paragraphs and headings, listed entries, small print.
        Entries at 13px keep the long titles on Research from running over by one word (13.1px is the limit). */
     :root { --size-text: 15px; --size-entry: 13px; --size-small: 12px; }
@@ -247,7 +248,7 @@
 
     /* Mobile home page: bio text, then the photo and links centred together below it */
     @media (max-width: 600px) {
-      .page { padding-top: 1.5rem; }
+      .page { padding-top: 1rem; }
       .home-bio {
         display: grid;
         grid-template-columns: 1fr auto auto 1fr;
