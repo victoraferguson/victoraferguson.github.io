@@ -127,14 +127,17 @@
 
     body { font-family: 'Computer Modern Serif', 'Latin Modern Roman', Georgia, serif; font-size: 15px; }
     header h1 { font-size: 21px; font-weight: bold; }
-    .home-bio-text p, .about-text p { font-size: 16px; line-height: 1.7; }
-    .paper .ptitle { font-size: 14.5px; font-weight: bold; }
-    .paper .authors, .paper .venue { font-size: 14px; }
-    .paper .links { font-size: 12.5px; }
-    .paper .links span[style] { font-size: 12.5px !important; }
-    .abstract-box { font-size: 14px; line-height: 1.65; }
-    .section-heading { font-size: 16px; font-weight: bold; text-transform: none; letter-spacing: 0; color: var(--text); }
-    .side-photo figcaption, .photo-row figcaption { font-size: 12.5px; }
+    /* Text sizes for the whole site: paragraphs and headings, listed entries, small print.
+       Entries at 13px keep the long titles on Research from running over by one word (13.1px is the limit). */
+    :root { --size-text: 15px; --size-entry: 13px; --size-small: 12px; }
+    @media (max-width: 600px) { :root { --size-text: 16px; --size-entry: 14px; } }
+    .home-bio-text p, .about-text p, .cv-page .inner p { font-size: var(--size-text); line-height: 1.7; }
+    .paper .ptitle { font-size: var(--size-entry); font-weight: bold; }
+    .paper .authors, .paper .venue { font-size: var(--size-entry); }
+    .paper .links { font-size: var(--size-small); }
+    .abstract-box { font-size: var(--size-entry); line-height: 1.65; }
+    .section-heading { font-size: var(--size-text); font-weight: bold; text-transform: none; letter-spacing: 0; color: var(--text); }
+    .side-photo figcaption, .photo-row figcaption { font-size: var(--size-small); }
 
     header nav a, .toggle-link, .ext-link,
     .side-photo figcaption, .photo-row figcaption {
@@ -147,7 +150,7 @@
     }
     header nav a { font-size: 15px; line-height: 1; }
     header nav a:not(.home-icon) { position: relative; top: 1.5px; }
-    .toggle-link, .ext-link { font-size: 12px; }
+    .toggle-link, .ext-link { font-size: var(--size-small); }
 
 
     :root { --latex-link: #b7190c; }
@@ -271,16 +274,21 @@
     }
 
     /* Entries without an abstract: link boxes sit at the end of the last line */
-    .paper.brief { margin-bottom: 1.1rem; }
     .paper.brief .venue .ext-link { margin-left: 0.35rem; white-space: nowrap; }
     /* Work in progress: boxes and presentations share the co-author line */
     .paper .inline-links .toggle-link, .paper .inline-links .ext-link { color: var(--latex-link); white-space: nowrap; margin-left: 0.35rem; }
     .paper .ptitle .toggle-link { font-weight: normal; }
     .paper .keep { white-space: nowrap; }
     .paper .inline-links .ext-link:hover { text-decoration: none; }
-    .paper .inline-links .presented { font-size: 12.5px; margin-left: 0.35rem; }
+    .paper .inline-links .presented { font-size: var(--size-small); margin-left: 0.35rem; }
     @media (max-width: 600px) { .paper .inline-links .presented { display: block; margin-left: 0; margin-top: 0.25rem; } }
     .paper.brief .venue .ext-link:hover { text-decoration: none; }
+
+    /* Course titles on Teaching use the paragraph and heading size */
+    #teaching .ptitle { font-size: var(--size-text); }
+    /* Gaps between entries: with a row of boxes, and without */
+    .paper { margin-bottom: 1.1rem; }
+    .paper.brief { margin-bottom: 0.7rem; }
   </style>
  </head>
  <body>
@@ -385,7 +393,7 @@
      Work in Progress
     </h2>
  
-    <div class="paper">
+    <div class="paper brief">
      <div class="ptitle">
       State Signalling and Boycott Willingness in China
      </div>
@@ -397,7 +405,7 @@
      <div class="abstract-box" id="abs8">
      </div>
     </div>
-    <div class="paper">
+    <div class="paper brief">
      <div class="ptitle">
       State Media Rhetoric and China's Use of Economic Sanctions
      </div>
@@ -410,7 +418,7 @@
       Does state media rhetoric foreshadow China's use of economic coercion? While an emerging literature links Chinese state media discourse to subsequent military behavior, less is known about whether, how, and when such rhetoric might relate to China's use of economic sanctions. Drawing on complete corpora of People's Daily and Global Times editorials and an original dataset of 275 Chinese sanctions imposed across approximately 90 sanction episodes between 2010–2025, we seek to fill that gap. We use large language models to code every editorial mentioning any foreign country (30,118 editorial-country observations) for whether they contain general or economic threats, and use logistic regression models to test whether threatening editorials are more likely to be followed by sanction imposition than non-threatening ones. We find that threats are noisy but plausibly informative signals: threatening rhetoric and sanctions cluster closely together in time, and the likelihood of sanction imposition appears to increase meaningfully as state-media rhetoric moves up each step from neutral country mention, to general threat, to implicit economic threat, to explicit economic threat. However, unlike studies of the military domain, where threats in the more authoritative People’s Daily appear to forecast subsequent military action rather than merely react to it, we find weaker evidence of clean temporal ordering in the economic domain and no clear relationship between outlet authoritativeness and sanction imposition. In examining the relationship between Chinese media rhetoric and patterns of economic coercion, we bridge research on Chinese political communication and international political economy, and contribute to scholarship on economic sanctions, coercive bargaining, and authoritarian signaling.
      </div>
     </div>
-    <div class="paper">
+    <div class="paper brief">
      <div class="ptitle inline-links">
       Homespun Nationalism: Consumer Mobilization against Japan in Colonial <span class="keep">Korea <span class="toggle-link" onclick="toggle('abs9')">Abstract</span></span>
      </div>
@@ -418,7 +426,7 @@
       Who benefits when consumers 'buy national'? Governments and activists frequently call on citizens to support domestic producers during international disputes, yet research on consumer mobilization has focused on whether boycotts harm targeted foreign firms while paying less attention to who gains and loses at home. We use historical evidence to shed light on these debates, examining the 1923 Korean Products Promotion Movement, a nationalist campaign urging Koreans under Japanese colonial rule to replace Japanese goods with domestic alternatives. Using trade data and newly digitized, market-level monthly sales and price records, we estimate the movement's effects with the generalized synthetic control method. We then draw on archival Japanese government reports and contemporary newspaper coverage to contextualize the results. We find that the buycott raised the prices of domestic goods whose supply could not expand quickly, such as hand-woven cotton cloth, but not those of factory-made Korean alternatives. Japanese imports, by contrast, were barely affected. Consumers therefore appear to have paid more for scarce domestic goods, as contemporary critics had warned, while the movement had little success in displacing Japanese imports. These results suggest that buycotts may reshape prices at home more readily than they shift trade with targets and that who gains is contingent on how quickly domestic supply can respond. Our findings contribute to emerging work on the historical political economy of political consumerism and the wider scholarship on the relationship between nationalism and commerce in world politics. They also have implications for contemporary debates about the effectiveness of political consumerism as a response to foreign economic pressure.
      </div>
     </div>
-    <div class="paper">
+    <div class="paper brief">
      <div class="ptitle">
       Hermès from the Rubble? Elite Capture of Post-Disaster Reconstruction in China
      </div>
@@ -431,7 +439,7 @@
       Existing research documents how natural disasters exacerbate inequality by disproportionately harming the poor. This paper shows that disasters can worsen inequality from the opposite direction: by enriching elites. We argue that in settings with weak oversight, disaster relief and reconstruction funds are vulnerable to corruption. Because direct evidence of elite appropriation is scarce, we use web search data for luxury handbag brands as a proxy for elite luxury consumption in the wake of the 2013 Ya’an earthquake in Sichuan, China. Using difference-in-differences and synthetic control designs, we show that while average income declined in Sichuan relative to other provinces, searches for luxury handbags increased significantly, whereas searches for mid-tier handbags did not. Moreover, the increase was significantly larger for luxury brands with higher resale value retention, such as Hermès. Our results contribute to scholarship on the relationship between disasters and inequality and suggest that their distributive consequences may depend on institutional context.
      </div>
     </div>
-    <div class="paper">
+    <div class="paper brief">
      <div class="ptitle">
       Mapping Economic Security Cooperation: The Economic Security Agreements (ECOSA) Dataset
      </div>
@@ -704,7 +712,7 @@
       Japan's Responses to Economic Coercion
      </div>
      <div class="venue">
-      In <em>Handbook on Japan's Economic Security Policy</em>, edited by A Kuno, T Kawase &amp; K Suzuki<br/>
+      In <em>Handbook on Japan's Economic Security Policy</em>, edited by A Kuno et al.<br/>
       Routledge, forthcoming (with <a href="https://sites.google.com/site/kristinvekasi" target="_blank">K Vekasi</a>)
      </div>
     </div>
@@ -733,7 +741,7 @@
       Australia's Reassessment of Economic Interdependence with China
      </div>
      <div class="venue">
-      In <em>Strategic Asia 2023–2024: Reshaping Economic Interdependence in the Indo-Pacific</em>, edited by AJ Tellis, A Szalwinski, M Wills<br/>
+      In <em>Strategic Asia 2023–2024: Reshaping Economic Interdependence in the Indo-Pacific</em>, edited by AJ Tellis et al.<br/>
       National Bureau of Asian Research, 2023 (with <a href="https://researchportalplus.anu.edu.au/en/persons/darren-lim/" target="_blank">D Lim</a>, <a href="https://scholar.google.com/citations?user=vlP-N5EAAAAJ&hl=en" target="_blank">B Herscovitch</a>)
       <a class="ext-link" href="https://www.nbr.org/publication/preface-reshaping-economic-interdependence-in-the-indo-pacific/" target="_blank">Link</a>
      </div>
@@ -743,7 +751,7 @@
       Economic Power and Vulnerability in Sino-Australian Relations
      </div>
      <div class="venue">
-      In <em>China Story Yearbook 2020: Crisis</em>, edited by L Jaivin, J Golley &amp; S Strange<br/>
+      In <em>China Story Yearbook 2020: Crisis</em>, edited by L Jaivin et al.<br/>
       ANU Press, 2021 (with <a href="https://researchportalplus.anu.edu.au/en/persons/darren-lim/" target="_blank">D Lim</a>)
       <a class="ext-link" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3718347" target="_blank">Link</a>
      </div>
