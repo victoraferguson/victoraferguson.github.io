@@ -229,12 +229,13 @@
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
-        gap: 0 1rem;
+        gap: 0 0.5rem;
         margin-top: 0.75rem;
       }
       header.menu-open nav { display: flex; }
       header nav a {
         padding: 0.4rem 0;
+        font-size: clamp(11.5px, 3.6vw, 14px);
       }
       header nav a:not(.home-icon) { top: 0; }
       .home-icon svg { display: none; }
@@ -268,6 +269,17 @@
       }
       .home-links a { white-space: nowrap; }
     }
+
+    /* Entries without an abstract: link boxes sit at the end of the last line */
+    .paper.brief { margin-bottom: 1.1rem; }
+    .paper.brief .venue .ext-link { margin-left: 0.35rem; white-space: nowrap; }
+    /* Work in progress: boxes and presentations share the co-author line */
+    .paper .inline-links .toggle-link, .paper .inline-links .ext-link { color: var(--latex-link); white-space: nowrap; margin-left: 0.35rem; }
+    .paper .ptitle .toggle-link { font-weight: normal; }
+    .paper .keep { white-space: nowrap; }
+    .paper .inline-links .ext-link:hover { text-decoration: none; }
+    .paper .inline-links .presented { font-size: 12.5px; margin-left: 0.35rem; }
+    .paper.brief .venue .ext-link:hover { text-decoration: none; }
   </style>
  </head>
  <body>
@@ -297,6 +309,9 @@
      </a>
      <a onclick="showPage('research', this)">
       Research
+     </a>
+     <a onclick="showPage('policy', this)">
+      Policy
      </a>
      <a onclick="showPage('teaching', this)">
       Teaching
@@ -366,7 +381,70 @@
   <div class="page" id="research">
    <div class="inner">
     <h2 class="section-heading">
-     Published
+     Work in Progress
+    </h2>
+ 
+    <div class="paper">
+     <div class="ptitle">
+      State Signalling and Boycott Willingness in China
+     </div>
+     <div class="authors inline-links">
+      with <a href="https://www.lancaster.ac.uk/global-affairs/people/andrew-chubb" target="_blank">A Chubb</a>, <a href="https://www.jiyoungko.org/" target="_blank">J Ko</a>
+      <span class="toggle-link" onclick="toggle('abs8')">Abstract</span>
+      <a class="ext-link" href="https://osf.io/kq98z/overview" target="_blank">Pre-Analysis Plan</a>
+     </div>
+     <div class="abstract-box" id="abs8">
+     </div>
+    </div>
+    <div class="paper">
+     <div class="ptitle">
+      State Media Rhetoric and China's Use of Economic Sanctions
+     </div>
+     <div class="authors inline-links">
+      with <a href="https://matthewprobertson.com/" target="_blank">MP Robertson</a>, <a href="https://www.lancaster.ac.uk/global-affairs/people/andrew-chubb" target="_blank">A Chubb</a>
+      <span class="toggle-link" onclick="toggle('abs7')">Abstract</span>
+      <span class="presented">Presented at PIPCOSS 2026, PeaceScience@Waseda 2026</span>
+     </div>
+     <div class="abstract-box" id="abs7">
+      Does state media rhetoric foreshadow China's use of economic coercion? While an emerging literature links Chinese state media discourse to subsequent military behavior, less is known about whether, how, and when such rhetoric might relate to China's use of economic sanctions. Drawing on complete corpora of People's Daily and Global Times editorials and an original dataset of 275 Chinese sanctions imposed across approximately 90 sanction episodes between 2010–2025, we seek to fill that gap. We use large language models to code every editorial mentioning any foreign country (30,118 editorial-country observations) for whether they contain general or economic threats, and use logistic regression models to test whether threatening editorials are more likely to be followed by sanction imposition than non-threatening ones. We find that threats are noisy but plausibly informative signals: threatening rhetoric and sanctions cluster closely together in time, and the likelihood of sanction imposition appears to increase meaningfully as state-media rhetoric moves up each step from neutral country mention, to general threat, to implicit economic threat, to explicit economic threat. However, unlike studies of the military domain, where threats in the more authoritative People’s Daily appear to forecast subsequent military action rather than merely react to it, we find weaker evidence of clean temporal ordering in the economic domain and no clear relationship between outlet authoritativeness and sanction imposition. In examining the relationship between Chinese media rhetoric and patterns of economic coercion, we bridge research on Chinese political communication and international political economy, and contribute to scholarship on economic sanctions, coercive bargaining, and authoritarian signaling.
+     </div>
+    </div>
+    <div class="paper">
+     <div class="ptitle inline-links">
+      Homespun Nationalism: Consumer Mobilization against Japan in Colonial <span class="keep">Korea <span class="toggle-link" onclick="toggle('abs9')">Abstract</span></span>
+     </div>
+     <div class="abstract-box" id="abs9">
+      Who benefits when consumers 'buy national'? Governments and activists frequently call on citizens to support domestic producers during international disputes, yet research on consumer mobilization has focused on whether boycotts harm targeted foreign firms while paying less attention to who gains and loses at home. We use historical evidence to shed light on these debates, examining the 1923 Korean Products Promotion Movement, a nationalist campaign urging Koreans under Japanese colonial rule to replace Japanese goods with domestic alternatives. Using trade data and newly digitized, market-level monthly sales and price records, we estimate the movement's effects with the generalized synthetic control method. We then draw on archival Japanese government reports and contemporary newspaper coverage to contextualize the results. We find that the buycott raised the prices of domestic goods whose supply could not expand quickly, such as hand-woven cotton cloth, but not those of factory-made Korean alternatives. Japanese imports, by contrast, were barely affected. Consumers therefore appear to have paid more for scarce domestic goods, as contemporary critics had warned, while the movement had little success in displacing Japanese imports. These results suggest that buycotts may reshape prices at home more readily than they shift trade with targets and that who gains is contingent on how quickly domestic supply can respond. Our findings contribute to emerging work on the historical political economy of political consumerism and the wider scholarship on the relationship between nationalism and commerce in world politics. They also have implications for contemporary debates about the effectiveness of political consumerism as a response to foreign economic pressure.
+     </div>
+    </div>
+    <div class="paper">
+     <div class="ptitle">
+      Hermès from the Rubble? Elite Capture of Post-Disaster Reconstruction in China
+     </div>
+     <div class="authors inline-links">
+      with <a href="https://xin-nong.com/" target="_blank">X Nong</a>, <a href="https://politics.ntu.edu.tw/english/?p=12953"_blank">C Kuo</a>
+      <span class="toggle-link" onclick="toggle('abs6')">Abstract</span>
+      <span class="presented">Presented at JSQPS 2026</span>
+     </div>
+     <div class="abstract-box" id="abs6">
+      Existing research documents how natural disasters exacerbate inequality by disproportionately harming the poor. This paper shows that disasters can worsen inequality from the opposite direction: by enriching elites. We argue that in settings with weak oversight, disaster relief and reconstruction funds are vulnerable to corruption. Because direct evidence of elite appropriation is scarce, we use web search data for luxury handbag brands as a proxy for elite luxury consumption in the wake of the 2013 Ya’an earthquake in Sichuan, China. Using difference-in-differences and synthetic control designs, we show that while average income declined in Sichuan relative to other provinces, searches for luxury handbags increased significantly, whereas searches for mid-tier handbags did not. Moreover, the increase was significantly larger for luxury brands with higher resale value retention, such as Hermès. Our results contribute to scholarship on the relationship between disasters and inequality and suggest that their distributive consequences may depend on institutional context.
+     </div>
+    </div>
+    <div class="paper">
+     <div class="ptitle">
+      Mapping Economic Security Cooperation: The Economic Security Agreements (ECOSA) Dataset
+     </div>
+     <div class="authors inline-links">
+      with <a href="https://scholar.google.com/citations?user=n_EjiOYAAAAJ&amp;hl=sv" target="_blank">V Bohman</a>
+      <span class="toggle-link" onclick="toggle('abs5')">Abstract</span>
+      <span class="presented">Presented at ISA 2024, ISA 2025</span>
+     </div>
+     <div class="abstract-box" id="abs5">
+      Economic security has emerged as one of the headline policy agendas of contemporary world politics. While many states have developed new domestic strategies for pursuing their economic security objectives, there are clear limits to what can be achieved through unilateral action in a globalized economy. Accordingly, governments are increasingly turning to international partners and forming new agreements to deal with issues ranging from the stable supply of fertilizer to the resilience of deep-sea submarine cables, the collective deterrence of economic coercion and the 'friendshoring' of critical mineral supply chains. These new arrangements – which we term economic security agreements (ESAs) – are yet to be the subject of social scientific analysis. What substantive policy agendas are pursued under ESAs? Who is partnering with who? Under what conditions are ESAs formed? To begin answering these questions, we introduce a new resource documenting over 300 separate cooperative arrangements concluded between 2018 and 2025, organized as a time-series cross-section: the Economic Security Agreements dataset (ECOSA). This research note introduces the data, uses it to empirically map the emerging economic security cooperation landscape, and discusses how the data can be leveraged for both theory-building and theory-testing purposes to answer important questions at the intersection of international political economy and security studies.
+     </div>
+    </div>
+    <h2 class="section-heading">
+     Journal Articles
     </h2>
     <div class="paper">
      <div class="ptitle">
@@ -393,35 +471,6 @@
      </div>
      <div class="abstract-box" id="pub10">
       Under what conditions will consumers support domestic industries targeted by economic sanctions? A growing body of literature examines how sanctions may generate nationalist boycotts in which consumers punish companies from sanctioning states, yet much less is known about the opposite behaviour: 'buycotts', where consumers express goodwill toward sanctioned industries. Extending research on how market actors may condition sanction impacts, we conceptualize consumer buycotts as a mediating variable in the sanctioning process. Synthesizing insights from the IPE literature on boycotts and marketing science research on domestic buycotts, we specify empirical expectations about dynamics that may shape buycott participation and probe their plausibility through comparative case studies of responses to sanctions imposed by China on Australia, Taiwan, and Japan. We find buycotts may meaningfully mediate sanction impacts, especially when products are promoted by political leaders, publicly consumed, and have high demand elasticity. We also identify structural differences between buycotts and boycotts, including the visibility of non-participation, the costs of participation, and the dependence on supply-side infrastructure. We use our findings to begin inductively theorising buycotts as a distinct form of political consumerism and a defensive instrument of economic statecraft, with implications for policy debates about countering economic coercion.
-     </div>
-    </div>
-    <div class="paper">
-     <div class="ptitle">
-      The Old Logic Behind China's New Economic Weapons
-     </div>
-     <div class="venue">
-      <em>
-       The Washington Quarterly
-      </em>
-      (2025) 48:3 (with
-      <a href="https://scholar.google.com/citations?user=n_EjiOYAAAAJ&amp;hl=sv" target="_blank">
-       V Bohman</a>,
-      <a href="https://www.audryewong.com/" target="_blank">
-       A Wong</a>)
-     </div>
-     <div class="links">
-      <span class="toggle-link" onclick="toggle('pub9b')">
-       Abstract
-      </span>
-      <a class="ext-link" href="https://doi.org/10.1080/0163660X.2025.2554476" target="_blank">
-       Publisher's Version (Open Access)
-      </a>
-      <a class="ext-link" href="https://www.chinasanctionsmonitor.com/" target="_blank">
-       Data
-      </a>
-     </div>
-     <div class="abstract-box" id="pub9b">
-      When, how, and why does China use economic sanctions? No aspect of China's foreign economic policy has received as much attention over the past few years as its use of coercive trade restrictions. In the space of a decade, increasingly bold actions by Beijing to punish foreign actors that crossed its red lines, together with renewed attention to the potentially negative effects of economic interdependence on national security, have led to a surge of academic and policy analyses. The most recent wave of this work converges around one central narrative: whereas China's early forays into economic coercion were characterized by caution and relied on obscure sanctions that could plausibly be denied, since 2018 it has developed a suite of sophisticated "new economic weapons" anchored in official Chinese laws and regulations that it has begun to openly and proactively deploy. To understand how China's sanctions policy is evolving, it is necessary to situate its new legal tools in relation to its older sanctions methods—something previous work has failed to do. To fill this gap, we introduce a new dataset that documents over 200 individual sanctions imposed by China between 2010 and 2025, allowing us to trace patterns in when and how Beijing has employed both formal and informal economic restrictions over time. Drawing on this dataset as well as Chinese language sources, we make two arguments. First, contrary to the narrative that China's sanctioning is becoming uniformly more formal and aggressive, we argue that its behavior has become less—not more—proactive in recent years. Second, China's new economic weapons have thus far complemented rather than replaced its informal toolkit. Even when it uses legal sanctions, China's style of sanctioning still fundamentally diverges from that of democracies. Rather than adopting the predictable legal frameworks characteristic of rule-of-law systems, Beijing's actions continue to reflect an old logic marked by extensive state discretion and persistent uncertainty surrounding both the enforcement of sanctions and the demands tied to them.
      </div>
     </div>
     <div class="paper">
@@ -647,110 +696,339 @@
      </div>
     </div>
     <h2 class="section-heading">
-     In Progress
+     Book Chapters
     </h2>
- 
-    <div class="paper">
+    <div class="paper brief">
      <div class="ptitle">
-      State Signalling and Boycott Willingness in China
+      Japan's Responses to Economic Coercion
      </div>
-     <div class="authors">
-      with
-      <a href="https://www.lancaster.ac.uk/global-affairs/people/andrew-chubb" target="_blank">
-       A Chubb</a>,
-      <a href="https://www.jiyoungko.org/" target="_blank">
-       J Ko</a>
-     </div>
-     <div class="links">
-      <span class="toggle-link" onclick="toggle('abs8')">
-       Abstract
-      </span>
-      <a class="ext-link" href="https://osf.io/kq98z/overview" target="_blank">
-       Pre-Analysis Plan
-      </a>
-     </div>
-     <div class="abstract-box" id="abs8">
+     <div class="venue">
+      In <em>Handbook on Japan's Economic Security Policy</em>, edited by A Kuno, T Kawase &amp; K Suzuki<br/>
+      Routledge, forthcoming (with <a href="https://sites.google.com/site/kristinvekasi" target="_blank">K Vekasi</a>)
      </div>
     </div>
-    <div class="paper">
+    <div class="paper brief">
      <div class="ptitle">
-      State Media Rhetoric and China's Use of Economic Sanctions
+      Geopolitical Rivalry and World Trade Law
      </div>
-     <div class="authors">
-      with
-      <a href="https://matthewprobertson.com/" target="_blank">
-       MP Robertson</a>,
-      <a href="https://www.lancaster.ac.uk/global-affairs/people/andrew-chubb" target="_blank">
-       A Chubb
-      </a>
-     </div>
-     <div class="links">
-      <span class="toggle-link" onclick="toggle('abs7')">
-       Abstract
-      </span>
-      <span style="font-size:13px; color:#555;">
-       Presented at PIPCOSS 2026, PeaceScience@Waseda 2026
-      </span>
-     </div>
-     <div class="abstract-box" id="abs7">
-      Does state media rhetoric foreshadow China's use of economic coercion? While an emerging literature links Chinese state media discourse to subsequent military behavior, less is known about whether, how, and when such rhetoric might relate to China's use of economic sanctions. Drawing on complete corpora of People's Daily and Global Times editorials and an original dataset of 275 Chinese sanctions imposed across approximately 90 sanction episodes between 2010–2025, we seek to fill that gap. We use large language models to code every editorial mentioning any foreign country (30,118 editorial-country observations) for whether they contain general or economic threats, and use logistic regression models to test whether threatening editorials are more likely to be followed by sanction imposition than non-threatening ones. We find that threats are noisy but plausibly informative signals: threatening rhetoric and sanctions cluster closely together in time, and the likelihood of sanction imposition appears to increase meaningfully as state-media rhetoric moves up each step from neutral country mention, to general threat, to implicit economic threat, to explicit economic threat. However, unlike studies of the military domain, where threats in the more authoritative People’s Daily appear to forecast subsequent military action rather than merely react to it, we find weaker evidence of clean temporal ordering in the economic domain and no clear relationship between outlet authoritativeness and sanction imposition. In examining the relationship between Chinese media rhetoric and patterns of economic coercion, we bridge research on Chinese political communication and international political economy, and contribute to scholarship on economic sanctions, coercive bargaining, and authoritarian signaling.
+     <div class="venue">
+      In <em>Cambridge Companion to World Trade Law</em>, edited by J Trachtman &amp; C Lim<br/>
+      Cambridge University Press, 2026 (with <a href="https://www.anthearoberts.com/" target="_blank">A Roberts</a>, <a href="https://scholar.google.com/citations?user=vewdDaMAAAAJ&hl=pt-PT" target="_blank">HC Moraes</a>, <a href="https://researchportalplus.anu.edu.au/en/persons/darren-lim/" target="_blank">D Lim</a>)
+      <a class="ext-link" href="https://www.cambridge.org/core/books/abs/cambridge-companion-to-world-trade-law/geopolitical-rivalry-and-world-trade-law/65EB7E89FA7EC937FCBD69CFAB9C0D75" target="_blank">Link</a>
      </div>
     </div>
-    <div class="paper">
+    <div class="paper brief">
      <div class="ptitle">
-      Homespun Nationalism: Consumer Mobilization against Japan in Colonial Korea
+      Ending Economic Sanctions: The Role of Chinese Industry Associations in the Removal of Barriers on Australian Barley and Wine
      </div>
-     <div class="links">
-      <span class="toggle-link" onclick="toggle('abs9')">
-       Abstract
-      </span>
-     </div>
-     <div class="abstract-box" id="abs9">
-      Who benefits when consumers 'buy national'? Governments and activists frequently call on citizens to support domestic producers during international disputes, yet research on consumer mobilization has focused on whether boycotts harm targeted foreign firms while paying less attention to who gains and loses at home. We use historical evidence to shed light on these debates, examining the 1923 Korean Products Promotion Movement, a nationalist campaign urging Koreans under Japanese colonial rule to replace Japanese goods with domestic alternatives. Using trade data and newly digitized, market-level monthly sales and price records, we estimate the movement's effects with the generalized synthetic control method. We then draw on archival Japanese government reports and contemporary newspaper coverage to contextualize the results. We find that the buycott raised the prices of domestic goods whose supply could not expand quickly, such as hand-woven cotton cloth, but not those of factory-made Korean alternatives. Japanese imports, by contrast, were barely affected. Consumers therefore appear to have paid more for scarce domestic goods, as contemporary critics had warned, while the movement had little success in displacing Japanese imports. These results suggest that buycotts may reshape prices at home more readily than they shift trade with targets and that who gains is contingent on how quickly domestic supply can respond. Our findings contribute to emerging work on the historical political economy of political consumerism and the wider scholarship on the relationship between nationalism and commerce in world politics. They also have implications for contemporary debates about the effectiveness of political consumerism as a response to foreign economic pressure.
+     <div class="venue">
+      In <em>China Story Yearbook 2023: China's New Era</em>, edited by AL Ren &amp; B Hillman<br/>
+      ANU Press, 2024 (with <a href="https://about.uq.edu.au/experts/550" target="_blank">S Waldron</a>, <a href="https://researchportalplus.anu.edu.au/en/persons/darren-lim/" target="_blank">D Lim</a>)
+      <a class="ext-link" href="https://press-files.anu.edu.au/downloads/press/n12194/pdf/08C_waldron_et_al.pdf" target="_blank">Link</a>
      </div>
     </div>
-    <div class="paper">
+    <div class="paper brief">
      <div class="ptitle">
-      Hermès from the Rubble? Elite Capture of Post-Disaster Reconstruction in China
+      Australia's Reassessment of Economic Interdependence with China
      </div>
-     <div class="authors">
-      with
-      <a href="https://xin-nong.com/" target="_blank">
-       X Nong</a>, <a href="https://politics.ntu.edu.tw/english/?p=12953"_blank">
-       C Kuo</a>
-     </div>
-     <div class="links">
-      <span class="toggle-link" onclick="toggle('abs6')">
-       Abstract
-      </span>
-      <span style="font-size:13px; color:#555;">
-       Presented at JSQPS 2026
-      </span>
-     </div>
-     <div class="abstract-box" id="abs6">
-      Existing research documents how natural disasters exacerbate inequality by disproportionately harming the poor. This paper shows that disasters can worsen inequality from the opposite direction: by enriching elites. We argue that in settings with weak oversight, disaster relief and reconstruction funds are vulnerable to corruption. Because direct evidence of elite appropriation is scarce, we use web search data for luxury handbag brands as a proxy for elite luxury consumption in the wake of the 2013 Ya’an earthquake in Sichuan, China. Using difference-in-differences and synthetic control designs, we show that while average income declined in Sichuan relative to other provinces, searches for luxury handbags increased significantly, whereas searches for mid-tier handbags did not. Moreover, the increase was significantly larger for luxury brands with higher resale value retention, such as Hermès. Our results contribute to scholarship on the relationship between disasters and inequality and suggest that their distributive consequences may depend on institutional context.
+     <div class="venue">
+      In <em>Strategic Asia 2023–2024: Reshaping Economic Interdependence in the Indo-Pacific</em>, edited by AJ Tellis, A Szalwinski, M Wills<br/>
+      National Bureau of Asian Research, 2023 (with <a href="https://researchportalplus.anu.edu.au/en/persons/darren-lim/" target="_blank">D Lim</a>, <a href="https://scholar.google.com/citations?user=vlP-N5EAAAAJ&hl=en" target="_blank">B Herscovitch</a>)
+      <a class="ext-link" href="https://www.nbr.org/publication/preface-reshaping-economic-interdependence-in-the-indo-pacific/" target="_blank">Link</a>
      </div>
     </div>
-    <div class="paper">
+    <div class="paper brief">
      <div class="ptitle">
-      Mapping Economic Security Cooperation: The Economic Security Agreements (ECOSA) Dataset
+      Economic Power and Vulnerability in Sino-Australian Relations
      </div>
-     <div class="authors">
-      with
-      <a href="https://scholar.google.com/citations?user=n_EjiOYAAAAJ&amp;hl=sv" target="_blank">
-       V Bohman
-      </a>
+     <div class="venue">
+      In <em>China Story Yearbook 2020: Crisis</em>, edited by L Jaivin, J Golley &amp; S Strange<br/>
+      ANU Press, 2021 (with <a href="https://researchportalplus.anu.edu.au/en/persons/darren-lim/" target="_blank">D Lim</a>)
+      <a class="ext-link" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3718347" target="_blank">Link</a>
      </div>
-     <div class="links">
-      <span class="toggle-link" onclick="toggle('abs5')">
-       Abstract
-      </span>
-      <span style="font-size:13px; color:#555;">
-       Presented at ISA 2024, ISA 2025
-      </span>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      Conscious Decoupling: The Technology Security Dilemma
      </div>
-     <div class="abstract-box" id="abs5">
-      Economic security has emerged as one of the headline policy agendas of contemporary world politics. While many states have developed new domestic strategies for pursuing their economic security objectives, there are clear limits to what can be achieved through unilateral action in a globalized economy. Accordingly, governments are increasingly turning to international partners and forming new agreements to deal with issues ranging from the stable supply of fertilizer to the resilience of deep-sea submarine cables, the collective deterrence of economic coercion and the 'friendshoring' of critical mineral supply chains. These new arrangements – which we term economic security agreements (ESAs) – are yet to be the subject of social scientific analysis. What substantive policy agendas are pursued under ESAs? Who is partnering with who? Under what conditions are ESAs formed? To begin answering these questions, we introduce a new resource documenting over 300 separate cooperative arrangements concluded between 2018 and 2025, organized as a time-series cross-section: the Economic Security Agreements dataset (ECOSA). This research note introduces the data, uses it to empirically map the emerging economic security cooperation landscape, and discusses how the data can be leveraged for both theory-building and theory-testing purposes to answer important questions at the intersection of international political economy and security studies.
+     <div class="venue">
+      In <em>China Story Yearbook 2019: Dreams</em>, edited by J Golley &amp; L Jaivin<br/>
+      ANU Press, 2020 (with <a href="https://researchportalplus.anu.edu.au/en/persons/darren-lim/" target="_blank">D Lim</a>)
+      <a class="ext-link" href="https://thechinastory.org/yearbooks/yearbook-2019-china-dreams/chapter-4-conscious-decoupling-the-technology-security-dilemma/" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      Power in Chinese Foreign Policy
+     </div>
+     <div class="venue">
+      In <em>China Story Yearbook 2018: Power</em>, edited by J Golley &amp; L Jaivin<br/>
+      ANU Press, 2019 (with <a href="https://researchportalplus.anu.edu.au/en/persons/darren-lim/" target="_blank">D Lim</a>)
+      <a class="ext-link" href="https://www.thechinastory.org/yearbooks/yearbook-2018-power/forum-power-and-influence/power-in-chinese-foreign-policy/" target="_blank">Link</a>
+     </div>
+    </div>
+   </div>
+  </div>
+  <!-- ── Policy ── -->
+  <div class="page" id="policy">
+   <div class="inner">
+    <h2 class="section-heading">
+     Articles and Reports
+    </h2>
+    <div class="paper brief">
+     <div class="ptitle">
+      Australia's Responses to Economic Coercion
+     </div>
+     <div class="venue">
+      <em>Korea Policy</em> (2026) 4:2, forthcoming (with <a href="https://www.audryewong.com/" target="_blank">A Wong</a>)
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      The Old Logic Behind China's New Economic Weapons
+     </div>
+     <div class="venue">
+      <em>The Washington Quarterly</em> (2025) 48:3 (with <a href="https://scholar.google.com/citations?user=n_EjiOYAAAAJ&amp;hl=sv" target="_blank">V Bohman</a>, <a href="https://www.audryewong.com/" target="_blank">A Wong</a>)
+      <a class="ext-link" href="https://doi.org/10.1080/0163660X.2025.2554476" target="_blank">Link</a>
+      <a class="ext-link" href="https://www.chinasanctionsmonitor.com/" target="_blank">Data</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      Pressure on the Periphery? China's Economic Coercion in the Borderlands
+     </div>
+     <div class="venue">
+      <em>National Bureau of Asian Research</em>, 5 November 2025 (with <a href="https://scholar.google.com/citations?user=n_EjiOYAAAAJ&amp;hl=sv" target="_blank">V Bohman</a>, <a href="https://www.audryewong.com/" target="_blank">A Wong</a>)
+      <a class="ext-link" href="https://strategicspace.nbr.org/pressure-on-the-periphery-chinas-economic-coercion-in-the-borderlands/" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      Securitising Trade
+     </div>
+     <div class="venue">
+      <em>East Asia Forum Quarterly</em> (2025) 17:3 (with <a href="https://scholar.google.com/citations?user=n_EjiOYAAAAJ&amp;hl=sv" target="_blank">V Bohman</a>, <a href="https://researchportalplus.anu.edu.au/en/persons/darren-lim/" target="_blank">D Lim</a>)
+      <a class="ext-link" href="https://press.anu.edu.au/publications/journals/east-asia-forum-quarterly/east-asia-forum-quarterly-volume-17-number-3-2025" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      China's sanctions gambit: Formal and informal economic coercion in the second trade war
+     </div>
+     <div class="venue">
+      <em>Swedish National China Centre</em>, 18 June 2025 (with <a href="https://scholar.google.com/citations?user=n_EjiOYAAAAJ&amp;hl=sv" target="_blank">V Bohman</a>, <a href="https://www.audryewong.com/" target="_blank">A Wong</a>)
+      <a class="ext-link" href="https://www.ui.se/globalassets/ui.se-eng/publications/other-publications/sanctions_nkk_brief_2025.pdf" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      Consumer Buycotts and Supply Chain Diplomacy: Japan's Responses to China's Seafood Ban
+     </div>
+     <div class="venue">
+      <em>Asan Forum</em>, 12 September 2024 (with <a href="https://www.rcast.u-tokyo.ac.jp/en/research/people/staff-igata_akira.html" target="_blank">A Igata</a>)
+      <a class="ext-link" href="https://theasanforum.org/?p=11712" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      Exploring the Domestic Foundations of Chinese Economic Sanctions: The Case of Australia
+     </div>
+     <div class="venue">
+      <em>Jamestown China Brief</em> (2022) 22:18 (with <a href="https://about.uq.edu.au/experts/550" target="_blank">S Waldron</a>, <a href="https://researchportalplus.anu.edu.au/en/persons/darren-lim/" target="_blank">D Lim</a>)
+      <a class="ext-link" href="https://jamestown.org/exploring-the-domestic-foundations-of-chinese-economic-sanctions-the-case-of-australia/" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      Chinese Economic Coercion during the THAAD Dispute
+     </div>
+     <div class="venue">
+      <em>Asan Forum</em> (2019) 7:6 (with <a href="https://researchportalplus.anu.edu.au/en/persons/darren-lim/" target="_blank">D Lim</a>)
+      <a class="ext-link" href="https://theasanforum.org/?p=9751" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      Donald Trump and Asia's Southern Frontier: Australia
+     </div>
+     <div class="venue">
+      <em>Asan Forum</em> (2017) 4:6 (with <a href="https://researchportalplus.anu.edu.au/en/persons/darren-lim/" target="_blank">D Lim</a>)
+      <a class="ext-link" href="https://theasanforum.org/australia/" target="_blank">Link</a>
+     </div>
+    </div>
+    <h2 class="section-heading">
+     Commentary and Analysis
+    </h2>
+    <div class="paper brief">
+     <div class="ptitle">
+      China Revives Economic Coercion to Punish Japan
+     </div>
+     <div class="venue">
+      <em>The Wall Street Journal</em>, 30 November 2025 (with <a href="https://www.audryewong.com/" target="_blank">A Wong</a>)
+      <a class="ext-link" href="https://www.wsj.com/opinion/china-revives-economic-coercion-to-punish-japan-6c39ee70" target="_blank">Link</a>
+      <a class="ext-link" href="https://jp.wsj.com/articles/china-revives-economic-coercion-to-punish-japan-844340e8" target="_blank">Japanese</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      China's sudden Japan trade ban is a stark warning for Australian businesses
+     </div>
+     <div class="venue">
+      <em>The Australian</em>, 26 November 2025 (with <a href="https://researchportalplus.anu.edu.au/en/persons/darren-lim/" target="_blank">D Lim</a>)
+      <a class="ext-link" href="https://www.theaustralian.com.au/commentary/chinas-sudden-japan-trade-ban-is-a-stark-warning-for-australian-businesses/news-story/68d62a3e3012135184887eea15281106" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      China's Elastic Export Controls
+     </div>
+     <div class="venue">
+      <em>The Wire China</em>, 13 July 2025 (with <a href="https://www.audryewong.com/" target="_blank">A Wong</a>, <a href="https://scholar.google.com/citations?user=n_EjiOYAAAAJ&amp;hl=sv" target="_blank">V Bohman</a>)
+      <a class="ext-link" href="https://www.thewirechina.com/2025/07/13/chinas-elastic-export-controls/" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      Yesterday's stick, today's carrot? China's removal of the Japan seafood ban
+     </div>
+     <div class="venue">
+      <em>Lowy Institute Interpreter</em>, 26 September 2024 (with <a href="https://researchportalplus.anu.edu.au/en/persons/darren-lim/" target="_blank">D Lim</a>)
+      <a class="ext-link" href="https://www.lowyinstitute.org/the-interpreter/yesterday-s-stick-today-s-carrot-china-s-removal-japan-seafood-ban" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      When Does China Terminate Sanctions? Lessons From the Case of Australian Barley
+     </div>
+     <div class="venue">
+      <em>The China Story</em>, 1 November 2023 (with <a href="https://about.uq.edu.au/experts/550" target="_blank">S Waldron</a>, <a href="https://researchportalplus.anu.edu.au/en/persons/darren-lim/" target="_blank">D Lim</a>)
+      <a class="ext-link" href="https://www.thechinastory.org/?p=24820" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      "Play defence" in any collective response to China's economic coercion
+     </div>
+     <div class="venue">
+      <em>Lowy Institute Interpreter</em>, 9 May 2023 (with <a href="https://scholar.google.com/citations?user=n_EjiOYAAAAJ&amp;hl=sv" target="_blank">V Bohman</a>)
+      <a class="ext-link" href="https://www.lowyinstitute.org/the-interpreter/play-defence-any-collective-response-china-s-economic-coercion" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      Markets and resilience in the face of economic coercion
+     </div>
+     <div class="venue">
+      <em>Lowy Institute Interpreter</em>, 1 November 2021 (with <a href="https://about.uq.edu.au/experts/550" target="_blank">S Waldron</a>, <a href="https://researchportalplus.anu.edu.au/en/persons/darren-lim/" target="_blank">D Lim</a>)
+      <a class="ext-link" href="https://www.lowyinstitute.org/the-interpreter/markets-and-resilience-face-economic-coercion" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      A collective approach to countering Chinese economic bullying may be Australia's best option
+     </div>
+     <div class="venue">
+      <em>The Guardian</em>, 28 November 2020 (with <a href="https://researchportalplus.anu.edu.au/en/persons/darren-lim/" target="_blank">D Lim</a>)
+      <a class="ext-link" href="https://www.theguardian.com/commentisfree/2020/nov/28/a-collective-approach-to-countering-chinese-economic-bullying-may-be-australias-best-option" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      China sours on Australia's wine
+     </div>
+     <div class="venue">
+      <em>Lowy Institute Interpreter</em>, 1 September 2020
+      <a class="ext-link" href="https://www.lowyinstitute.org/the-interpreter/china-sours-australia-s-wine" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      In Beef Over Barley, Chinese Economic Coercion Cuts Against the Grain
+     </div>
+     <div class="venue">
+      <em>Lowy Institute Interpreter</em>, 13 May 2020 (with <a href="https://researchportalplus.anu.edu.au/en/persons/darren-lim/" target="_blank">D Lim</a>)
+      <a class="ext-link" href="https://www.lowyinstitute.org/the-interpreter/barney-over-beef-chinese-economic-coercion-cuts-against-grain" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      China's 'Boycott Diplomacy' Over Calls for Coronavirus Inquiry Could Harm Australian Exporters
+     </div>
+     <div class="venue">
+      <em>ABC News</em>, 29 April 2020 (with <a href="https://researchportalplus.anu.edu.au/en/persons/darren-lim/" target="_blank">D Lim</a>)
+      <a class="ext-link" href="https://www.abc.net.au/news/2020-04-29/china-boycott-diplomacy--coronavirus-comes-more-government/12194482" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      Huawei and the U.S.-China Supply Chain Wars: The Contradictions of a Decoupling Strategy
+     </div>
+     <div class="venue">
+      <em>War on the Rocks</em>, 30 May 2019 (with <a href="https://researchportalplus.anu.edu.au/en/persons/darren-lim/" target="_blank">D Lim</a>)
+      <a class="ext-link" href="https://warontherocks.com/2019/05/huawei-and-the-u-s-china-supply-chain-wars-the-contradictions-of-a-decoupling-strategy/" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      The U.S.-China Trade War Is a Competition for Technological Leadership
+     </div>
+     <div class="venue">
+      <em>Lawfare</em>, 21 May 2019 (with <a href="https://www.anthearoberts.com/" target="_blank">A Roberts</a>, <a href="https://scholar.google.com/citations?user=vewdDaMAAAAJ&hl=pt-PT" target="_blank">HC Moraes</a>)
+      <a class="ext-link" href="https://www.lawfareblog.com/us-china-trade-war-competition-technological-leadership" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      The Geoeconomic World Order
+     </div>
+     <div class="venue">
+      <em>Lawfare</em>, 19 November 2018 (with <a href="https://www.anthearoberts.com/" target="_blank">A Roberts</a>, <a href="https://scholar.google.com/citations?user=vewdDaMAAAAJ&hl=pt-PT" target="_blank">HC Moraes</a>)
+      <a class="ext-link" href="https://www.lawfareblog.com/geoeconomic-world-order" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      Lessons for Manila from Sri Lanka's 'debt-trap' experience
+     </div>
+     <div class="venue">
+      <em>Philippine Star</em>, 19 July 2018 (with <a href="https://researchportalplus.anu.edu.au/en/persons/darren-lim/" target="_blank">D Lim</a>)
+      <a class="ext-link" href="https://www.philstar.com/other-sections/news-feature/2018/07/19/1834943/commentary-lessons-manila-sri-lankas-debt-trap-experience" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      China's Possible Next Steps in the Trade War
+     </div>
+     <div class="venue">
+      <em>The Diplomat</em>, 7 July 2018
+      <a class="ext-link" href="https://thediplomat.com/2018/07/chinas-possible-next-steps-in-the-trade-war/" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      Thinking about Australia's Power and Influence
+     </div>
+     <div class="venue">
+      <em>Lowy Institute Interpreter</em>, 29 June 2018 (with <a href="https://researchportalplus.anu.edu.au/en/persons/darren-lim/" target="_blank">D Lim</a>)
+      <a class="ext-link" href="https://www.lowyinstitute.org/the-interpreter/thinking-about-australia-s-power-and-influence" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      Costs of Chinese Boycotts Cut Both Ways
+     </div>
+     <div class="venue">
+      <em>East Asia Forum</em>, 5 April 2017 (with <a href="https://researchportalplus.anu.edu.au/en/persons/darren-lim/" target="_blank">D Lim</a>)
+      <a class="ext-link" href="https://www.eastasiaforum.org/2017/04/05/costs-of-chinese-boycotts-cut-both-ways/" target="_blank">Link</a>
+     </div>
+    </div>
+    <div class="paper brief">
+     <div class="ptitle">
+      Why China Won't Save the TPP
+     </div>
+     <div class="venue">
+      <em>East Asia Forum</em>, 11 February 2017
+      <a class="ext-link" href="https://www.eastasiaforum.org/2017/02/11/why-china-wont-save-the-tpp/" target="_blank">Link</a>
      </div>
     </div>
    </div>
